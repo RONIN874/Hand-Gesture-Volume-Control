@@ -1,63 +1,94 @@
-# Hand Gesture Volume Slider
+#  Hand Gesture Volume Control
 
-## 1. Project Overview
-This project allows you to control the system volume and media playback of your Windows machine completely hands-free using hand gestures detected via a webcam. By bringing your thumb and index finger together, the volume decreases; spreading them apart increases the volume in real-time. You can also play, pause, and mute media using gestures. It leverages **OpenCV** for video capture, **MediaPipe** for advanced hand-landmark tracking, **Pycaw** to directly interface with Windows system audio, and **PyAutoGUI** for media controls.
+Control your system volume using hand gestures in real-time using your webcam.
+This project uses **Computer Vision** to detect hand movements and adjust volume without touching your device.
 
-## 2. How It Works
-- **MediaPipe** detects 21 hand landmarks in 3D space from the video feed.
-- The **Thumb tip** (landmark 4) and **Index tip** (landmark 8) coordinate positions are continuously extracted.
-- The Euclidean distance between these two points is calculated.
-- This distance is mapped proportionally to the system volume decibel range.
-- **Fingers apart → Volume up; Fingers close → Volume down**.
+---
 
-## 3. Installation Instructions
+##  Features
 
-First, clone the repository and navigate into the project directory:
-```bash
-git clone <repo-url>
-cd hand-gesture-volume-control
+*  Real-time hand tracking
+*  Control system volume using gestures
+*  Works with webcam
+*  Smooth and responsive interaction
+
+---
+
+##  Tech Stack
+
+* Python
+* OpenCV
+* MediaPipe
+* Pycaw (for volume control)
+
+---
+
+##  Project Structure
+
+```
+Hand-Gesture-Volume-Control/
+│── src/
+│   ├── gesture_recognition.py
+│   ├── hand_tracking.py
+│   ├── media_controller.py
+│   ├── volume_control.py
+│── main.py
+│── requirements.txt
+│── README.md
 ```
 
-Install the required Python libraries using:
-```bash
+---
+
+##  Installation
+
+1. Clone the repository:
+
+```
+git clone https://github.com/RONIN874/Hand-Gesture-Volume-Control.git
+```
+
+2. Navigate to the project folder:
+
+```
+cd Hand-Gesture-Volume-Control
+```
+
+3. Install dependencies:
+
+```
 pip install -r requirements.txt
 ```
 
-> [!NOTE]
-> On the first run, the project will automatically download the official `hand_landmarker.task` AI model file from Google into your source folder.
+---
 
-## 4. Required Libraries
+##  Usage
 
-| Library | Purpose |
-|---------|---------|
-| `opencv-python` | Capturing webcam frames, image processing, and drawing the visual UI |
-| `mediapipe` | Providing the AI hand landmark detection (Tasks API) |
-| `numpy` | Linear interpolation (`np.interp`) to map finger distance to system volume level |
-| `pycaw` | Python wrapper to interface with the Windows Core Audio API |
-| `comtypes` | COM interface layer required by Pycaw on Windows |
-| `pyautogui` | Simulating keyboard media keys (Play/Pause, Mute) |
+Run the main file:
 
-## 5. How to Run
-
-Execute the main script from your terminal:
-```bash
-python src/main.py
+```
+python main.py
 ```
 
-- When the OpenCV window opens, hold your hand in front of the webcam.
+---
 
-### Volume Adjustments
-* **Pinch Fingers Together**: Decrease Volume.
-* **Spread Fingers Apart**: Increase Volume.
+##  How It Works
 
-### Media Playback
-* **Open Palm (All fingers extended)**: Play / Resume media.
-* **Closed Fist (All fingers folded)**: Pause media.
-* **Pinch & Hold (Thumb & Index close)**: Toggle System Mute / Unmute.
+* The webcam captures your hand
+* MediaPipe detects hand landmarks
+* Distance between fingers is calculated
+* Volume is adjusted based on gesture
 
-*(Media gestures have a slight built-in delay (debouncing) and a 1-second cooldown to prevent accidental rapid triggering).*
+---
 
-* Press **q** on your keyboard (with the video window active) to quit the application.
+##  Future Improvements
 
-> [!WARNING]
-> This application relies on **Pycaw**, which depends on the Windows Core Audio API. Therefore, the volume control functionality is **Windows only** and will not alter audio levels on macOS or Linux.
+* Add GUI
+* Improve gesture accuracy
+* Add more gesture controls
+
+---
+
+##  Author
+
+**Divyanshu**
+GitHub: https://github.com/RONIN874
