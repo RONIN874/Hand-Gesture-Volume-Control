@@ -14,7 +14,7 @@ import cv2
 import numpy as np
 
 # Ensure we can import from the local src directory if run from another CWD
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "src"))
 
 from hand_tracking import HandTracker
 from volume_control import VolumeController
